@@ -128,13 +128,8 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  .top-email-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .top-email-right { display: flex; align-items: center; gap: 10px; }
   .top-email-link { color: #FFFFFF; font-weight: 500; }
-  .top-email-link:hover { opacity: 0.78; }
   .top-copy-btn {
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.22);
@@ -152,14 +147,14 @@
   .nav-inner {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 15px 28px;
+    padding: 16px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
   }
   .nav-mark {
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 700;
     letter-spacing: -0.03em;
     color: var(--ink);
@@ -173,7 +168,7 @@
   nav.links {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 26px;
   }
   .nav-tab {
     background: none;
@@ -208,7 +203,7 @@
     text-transform: uppercase;
     background: var(--ink);
     color: #FFFFFF;
-    padding: 7px 13px;
+    padding: 7px 14px;
     white-space: nowrap;
   }
   nav.links a.cv-link:hover { background: #27272A; opacity: 1; }
@@ -258,17 +253,17 @@
 
   .wrap { max-width: var(--max); width: 100%; margin: 0 auto; padding: 0 28px; }
 
-  /* ==================== WORKS PAGE: WHITE TOP -> BLACK SHOWCASE ==================== */
+  /* ==================== OVERVIEW (MERGED ABOUT + RESEARCH) ==================== */
   .hero-light-strip {
     background: var(--bg);
     color: var(--ink);
     border-bottom: 1px solid var(--line);
   }
-  .hero-compact {
-    padding: 38px 0 32px;
+  .hero-overview {
+    padding: 52px 0 54px;
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 36px;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 56px;
     align-items: center;
   }
   .eyebrow {
@@ -277,64 +272,73 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-muted);
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     display: block;
   }
   h1.title {
     font-weight: 600;
-    font-size: clamp(28px, 3.8vw, 42px);
-    line-height: 1.12;
+    font-size: clamp(32px, 4.2vw, 46px);
+    line-height: 1.1;
     letter-spacing: -0.035em;
-    max-width: 22ch;
-    margin-bottom: 12px;
+    max-width: 19ch;
+    margin-bottom: 22px;
     color: var(--ink);
   }
   h1.title span { color: var(--ink-muted); font-weight: 500; }
-  .hero-lede {
-    font-size: 14.5px;
-    color: var(--ink-soft);
-    max-width: 56ch;
-    line-height: 1.68;
-  }
-  .hero-portrait {
+  .hero-bio {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 14px;
-    padding: 9px;
+    max-width: 58ch;
+  }
+  .hero-bio p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.74;
+  }
+  .hero-bio strong { color: var(--ink); font-weight: 600; }
+
+  /* Larger, Prominent Editorial Portrait */
+  .portrait-card {
+    justify-self: end;
+    width: 100%;
+    max-width: 276px;
     background: var(--surface);
     border: 1px solid var(--line);
+    padding: 12px;
+    box-shadow: 0 24px 52px -28px rgba(15, 15, 16, 0.22);
   }
-  .hero-portrait img {
-    width: 68px;
-    height: 86px;
+  .portrait-card img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: top center;
     display: block;
+    filter: contrast(1.03);
   }
-  .hero-portrait-meta { padding-right: 8px; }
-  .hero-portrait-meta .pm-role { font-size: 13px; font-weight: 600; color: var(--ink); }
-  .hero-portrait-meta .pm-sub {
+  .portrait-foot {
+    padding: 12px 4px 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .pf-role {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .pf-loc {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
     color: var(--ink-muted);
-    margin-top: 3px;
-    line-height: 1.45;
-  }
-  .hero-portrait-meta .pm-email {
-    display: inline-block;
-    margin-top: 6px;
-    background: none;
-    border: none;
-    padding: 0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    color: var(--ink);
-    cursor: pointer;
-    border-bottom: 1px solid var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
+  /* BLACK RESEARCH SHOWCASE BAND */
   .works-band {
-    padding: 44px 0 60px;
+    padding: 48px 0 64px;
     background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.055), transparent 72%), var(--dark-bg);
     color: var(--dark-ink);
     flex: 1;
@@ -358,7 +362,7 @@
     margin-bottom: 4px;
   }
   .works-title {
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 600;
     letter-spacing: -0.03em;
     color: var(--dark-ink);
@@ -371,7 +375,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     letter-spacing: 0.03em;
-    padding: 6px 11px;
+    padding: 6px 10px;
     cursor: pointer;
     transition: all 0.18s ease;
   }
@@ -398,13 +402,13 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding: 22px max(28px, calc(50vw - 182px)) 32px;
+    padding: 22px max(28px, calc(50vw - 190px)) 32px;
     scrollbar-width: none;
   }
   .works-track::-webkit-scrollbar { display: none; }
 
   .artwork-card {
-    flex: 0 0 365px;
+    flex: 0 0 380px;
     scroll-snap-align: center;
     display: flex;
     flex-direction: column;
@@ -428,26 +432,27 @@
 
   .artwork-frame {
     background: #1B1B1F;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     padding: 13px;
     box-shadow: 0 28px 56px -22px rgba(0, 0, 0, 0.85);
     transition: border-color 0.25s ease, box-shadow 0.3s ease, transform 0.25s ease;
   }
   .artwork-card:hover .artwork-frame {
-    border-color: rgba(255, 255, 255, 0.48);
+    border-color: rgba(255, 255, 255, 0.5);
     transform: translateY(-4px);
     box-shadow: 0 34px 68px -20px rgba(0, 0, 0, 0.95);
   }
   .artwork-mat {
-    background: #0E0E10;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 9px;
+    background: #FFFFFF;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
-  .artwork-canvas {
+  .artwork-img {
     width: 100%;
     aspect-ratio: 4 / 3;
+    object-fit: contain;
     display: block;
-    background: #141416;
+    background: #FFFFFF;
   }
 
   .artwork-placard {
@@ -501,7 +506,7 @@
     color: var(--dark-muted);
   }
 
-  /* ==================== INVERTED SUB-PAGES: BLACK HEADER BAND -> CRISP WHITE BODY ==================== */
+  /* ==================== INVERTED SUB-PAGES: BLACK HEADER -> WHITE BODY ==================== */
   .sub-dark-header {
     background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 75%), var(--dark-bg);
     color: var(--dark-ink);
@@ -535,10 +540,29 @@
     flex: 1;
     background: var(--bg);
     color: var(--ink);
-    padding: 48px 0 80px;
+    padding: 48px 0 84px;
   }
 
-  /* Buttons */
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .block-head.spaced { margin-top: 56px; }
+  .block-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+  .block-head h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
   .dark-btn {
     background: transparent;
     border: 1px solid var(--dark-line-strong);
@@ -574,24 +598,26 @@
   }
   .light-btn.solid:hover { opacity: 0.84; }
 
-  /* Work Detail Layout on Light Body */
+  /* Work Detail Layout */
   .detail-grid {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 52px;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 48px;
     align-items: start;
   }
   .detail-art-frame {
     background: #141416;
-    padding: 18px;
+    padding: 16px;
     border: 1px solid var(--line-strong);
     box-shadow: 0 24px 48px -24px rgba(15, 15, 16, 0.25);
   }
-  .detail-art-canvas {
+  .detail-art-mat { background: #FFFFFF; padding: 14px; }
+  .detail-art-img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    max-height: 460px;
+    object-fit: contain;
     display: block;
-    background: #131315;
+    background: #FFFFFF;
   }
   .detail-meta {
     font-size: 14.5px;
@@ -618,13 +644,28 @@
   }
   .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
+  /* INSTITUTION / ORG LOGO BADGES */
+  .org-row-head { display: flex; align-items: flex-start; gap: 16px; }
+  .org-logo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    box-shadow: 0 2px 8px rgba(15, 15, 16, 0.08);
+  }
+  .org-logo svg { width: 100%; height: 100%; display: block; border-radius: 6px; }
+
   /* Crisp Light Reading Rows */
   .list-rows { display: flex; flex-direction: column; }
   .list-row {
     display: grid;
-    grid-template-columns: 205px 1fr;
+    grid-template-columns: 200px 1fr;
     gap: 28px;
-    padding: 26px 0;
+    padding: 24px 0;
     border-bottom: 1px solid var(--line);
   }
   .list-row:first-child { border-top: 1px solid var(--line); }
@@ -632,7 +673,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
     color: var(--ink);
-    padding-top: 3px;
+    padding-top: 4px;
   }
   .lr-loc {
     display: block;
@@ -642,7 +683,7 @@
     margin-top: 3px;
   }
   .lr-org {
-    font-size: 19px;
+    font-size: 18.5px;
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.28;
@@ -659,21 +700,70 @@
     font-size: 14.5px;
     color: var(--ink-soft);
     max-width: 64ch;
-    line-height: 1.74;
+    line-height: 1.72;
+  }
+  .lr-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
   }
 
-  /* Clean About Prose (No Left Metadata Block) */
-  .about-prose {
-    max-width: 68ch;
+  /* Skills & Certificates Grid */
+  .skills-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
-  .about-prose p {
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 24px 22px;
+  }
+  .sc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+  .sc-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .skill-tag.primary { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .cert-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .cert-list li {
+    font-size: 14px;
     color: var(--ink-soft);
-    margin-bottom: 20px;
-    font-size: 16px;
-    line-height: 1.82;
+    padding-left: 14px;
+    position: relative;
   }
-  .about-prose p:last-child { margin-bottom: 0; }
-  .about-prose strong { color: var(--ink); font-weight: 600; }
+  .cert-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    background: var(--ink);
+  }
 
   /* Outside of Lab 2x2 Grid */
   .outside-grid {
@@ -690,10 +780,7 @@
     gap: 10px;
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
-  .outside-card:hover {
-    border-color: var(--line-strong);
-    transform: translateY(-2px);
-  }
+  .outside-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
   .oc-num {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
@@ -740,17 +827,18 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  @media (max-width: 920px) {
+  @media (max-width: 900px) {
     .wrap, .nav-inner, .top-email-inner, .works-head, .works-foot { padding-left: 20px; padding-right: 20px; }
     nav.links { display: none; }
     .nav-toggle { display: inline-block; }
     .top-email-loc { display: none; }
     .top-email-inner { justify-content: flex-end; }
-    .hero-compact { grid-template-columns: 1fr; padding: 30px 0 26px; gap: 22px; }
+    .hero-overview { grid-template-columns: 1fr; padding: 36px 0 36px; gap: 32px; }
+    .portrait-card { justify-self: start; max-width: 240px; }
     .works-track { padding: 22px max(20px, calc(50vw - 150px)) 32px; }
     .artwork-card { flex: 0 0 300px; }
-    .detail-grid, .outside-grid { grid-template-columns: 1fr; gap: 24px; }
-    .list-row { grid-template-columns: 1fr; gap: 6px; }
+    .detail-grid, .outside-grid, .skills-cards { grid-template-columns: 1fr; gap: 20px; }
+    .list-row { grid-template-columns: 1fr; gap: 8px; }
   }
 </style>
 </head>
@@ -762,7 +850,7 @@
   <div class="loading-track"><div class="loading-fill"></div></div>
 </div>
 
-<!-- PERSISTENT TOP EMAIL BAR + NAVIGATION -->
+<!-- PERSISTENT TOP EMAIL BAR + 4-TAB NAVIGATION -->
 <header class="nav">
   <div class="top-email-bar">
     <div class="top-email-inner">
@@ -774,24 +862,20 @@
     </div>
   </div>
   <div class="nav-inner">
-    <button class="nav-mark" type="button" data-route="works">Jihwan Bae.</button>
+    <button class="nav-mark" type="button" data-route="overview">Jihwan Bae.</button>
     <nav class="links" aria-label="Primary">
-      <button class="nav-tab active" type="button" data-route="works">Works</button>
-      <button class="nav-tab" type="button" data-route="education">Education</button>
+      <button class="nav-tab active" type="button" data-route="overview">Overview</button>
       <button class="nav-tab" type="button" data-route="experience">Experience</button>
-      <button class="nav-tab" type="button" data-route="awards">Awards</button>
-      <button class="nav-tab" type="button" data-route="about">About</button>
+      <button class="nav-tab" type="button" data-route="credentials">Credentials</button>
       <button class="nav-tab" type="button" data-route="outside">Outside of Lab</button>
       <a class="cv-link" href="cv/Jihwan_Bae_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false">Menu</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <button class="nav-tab active" type="button" data-route="works">Works</button>
-    <button class="nav-tab" type="button" data-route="education">Education</button>
+    <button class="nav-tab active" type="button" data-route="overview">Overview</button>
     <button class="nav-tab" type="button" data-route="experience">Experience</button>
-    <button class="nav-tab" type="button" data-route="awards">Awards</button>
-    <button class="nav-tab" type="button" data-route="about">About</button>
+    <button class="nav-tab" type="button" data-route="credentials">Credentials</button>
     <button class="nav-tab" type="button" data-route="outside">Outside of Lab</button>
     <a href="cv/Jihwan_Bae_CV.pdf" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em;">CV ↗</a>
   </div>
@@ -800,22 +884,24 @@
 <!-- INNER FRAME STAGE -->
 <main id="app-stage">
 
-  <!-- VIEW: WORKS (WHITE TOP -> BLACK SHOWCASE) -->
-  <div id="view-works" class="view-panel active">
+  <!-- VIEW 1: OVERVIEW (MERGED ABOUT + LARGE PORTRAIT + RESEARCH SHOWCASE) -->
+  <div id="view-overview" class="view-panel active">
     <div class="hero-light-strip">
       <div class="wrap">
-        <section class="hero-compact">
+        <section class="hero-overview">
           <div>
             <span class="eyebrow">Human Factors · Statistics · Experimental Design · ML</span>
             <h1 class="title">Understanding people <span>beyond</span> what their choices alone explain.</h1>
-            <p class="hero-lede">Ph.D. student in Human Factors at Purdue University's Edwardson School of Industrial Engineering. Combining physiological sensing, behavioral modeling, and AI to understand human performance in healthcare.</p>
+            <div class="hero-bio">
+              <p><strong>I study how people perform, adapt, and make decisions in complex healthcare systems.</strong> I'm a Ph.D. student in Human Factors at Purdue University's Edwardson School of Industrial Engineering (HEAL Lab, advised by Prof. Denny Yu).</p>
+              <p>My research draws on both behavioral evidence and physiological signals — combining multimodal data (EEG, ECG, and subjective measures), econometric models of healthcare choice, and quantitative models for pandemic preparedness.</p>
+            </div>
           </div>
-          <div class="hero-portrait">
+          <div class="portrait-card">
             <img src="img/profile-web.jpg" alt="Portrait of Jihwan Bae">
-            <div class="hero-portrait-meta">
-              <div class="pm-role">Purdue University</div>
-              <div class="pm-sub">HEAL Lab · Prof. Denny Yu<br>West Lafayette, IN</div>
-              <button class="pm-email" type="button" data-copy="jihwan@purdue.edu" data-toast="Email copied — jihwan@purdue.edu">jihwan@purdue.edu</button>
+            <div class="portrait-foot">
+              <span class="pf-role">Ph.D. Student · HEAL</span>
+              <span class="pf-loc">Purdue IE</span>
             </div>
           </div>
         </section>
@@ -825,8 +911,8 @@
     <section class="works-band">
       <div class="works-head">
         <div>
-          <div class="works-label">Selected Works · 2025 — 2027</div>
-          <h2 class="works-title">Research &amp; Projects</h2>
+          <div class="works-label">Selected Papers &amp; Projects · 2025 — 2027</div>
+          <h2 class="works-title">Research</h2>
         </div>
         <div class="works-nav">
           <div id="worksPills" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
@@ -848,12 +934,12 @@
     </section>
   </div>
 
-  <!-- VIEW: WORK DETAIL (BLACK HEADER -> WHITE BODY) -->
+  <!-- VIEW: WORK DETAIL -->
   <div id="view-detail" class="view-panel">
     <div class="sub-dark-header">
       <div class="wrap">
         <div class="sh-row" style="margin-bottom:22px;">
-          <button class="dark-btn" id="backToWorks" type="button">← Back to Works</button>
+          <button class="dark-btn" id="backToOverview" type="button">← Back to Overview</button>
           <div style="display:flex; gap:8px;">
             <button class="dark-btn" id="detailPrev" type="button">← Prev</button>
             <button class="dark-btn" id="detailNext" type="button">Next →</button>
@@ -867,8 +953,9 @@
       <div class="wrap">
         <div class="detail-grid">
           <div class="detail-art-frame">
-            <canvas class="detail-art-canvas" id="detailCanvas" width="840" height="630"></canvas>
-            <img class="detail-art-canvas" id="detailImg" style="display:none; object-fit:cover;" alt="" />
+            <div class="detail-art-mat">
+              <img class="detail-art-img" id="detailImg" alt="" />
+            </div>
           </div>
           <div>
             <div class="detail-meta" id="detailMeta"></div>
@@ -884,94 +971,170 @@
     </div>
   </div>
 
-  <!-- VIEW: EDUCATION (BLACK HEADER -> WHITE BODY) -->
-  <div id="view-education" class="view-panel">
-    <div class="sub-dark-header">
-      <div class="wrap">
-        <span class="sh-eyebrow">Purdue · KAIST · Korea University</span>
-        <h1>Education</h1>
-      </div>
-    </div>
-    <div class="sub-light-body">
-      <div class="wrap">
-        <div class="list-rows">
-          <div class="list-row">
-            <div class="lr-date">Aug 2026 — Present<span class="lr-loc">West Lafayette, IN, USA</span></div>
-            <div>
-              <div class="lr-org">Purdue University</div>
-              <div class="lr-role">Ph.D. in Industrial Engineering (Human Factors), Expected May 2030</div>
-              <div class="lr-desc">Edwardson School of Industrial Engineering · Healthcare Ergonomics Analytics Laboratory (HEAL) · Advisor: Prof. Denny Yu.</div>
-            </div>
-          </div>
-          <div class="list-row">
-            <div class="lr-date">Sep 2024 — Aug 2026<span class="lr-loc">Daejeon, South Korea</span></div>
-            <div>
-              <div class="lr-org">Korea Advanced Institute of Science and Technology (KAIST)</div>
-              <div class="lr-role">M.S. in Data Science</div>
-            </div>
-          </div>
-          <div class="list-row">
-            <div class="lr-date">Mar 2019 — Aug 2024<span class="lr-loc">Seoul, South Korea</span></div>
-            <div>
-              <div class="lr-org">Korea University</div>
-              <div class="lr-role">B.S. in Industrial &amp; Management Engineering · B.E. in Artificial Intelligence</div>
-              <div class="lr-desc">Leave of absence due to mandatory military service (March 2021 – September 2022).</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- VIEW: EXPERIENCE (BLACK HEADER -> WHITE BODY) -->
+  <!-- VIEW 2: EXPERIENCE (MERGED RESEARCH EXPERIENCE + EDUCATION WITH LOGOS) -->
   <div id="view-experience" class="view-panel">
     <div class="sub-dark-header">
       <div class="wrap">
-        <span class="sh-eyebrow">Research Labs &amp; Projects</span>
-        <h1>Experience</h1>
+        <span class="sh-eyebrow">Research Labs · Industry · Academic Trajectory</span>
+        <h1>Experience &amp; Education</h1>
       </div>
     </div>
     <div class="sub-light-body">
       <div class="wrap">
+        <div class="block-head">
+          <span class="block-num">01</span>
+          <h2>Research Experience</h2>
+        </div>
         <div class="list-rows">
           <div class="list-row">
             <div class="lr-date">Aug 2026 — Present<span class="lr-loc">West Lafayette, IN</span></div>
-            <div>
-              <div class="lr-org">Healthcare Ergonomics Analytics Laboratory (HEAL), Purdue University</div>
-              <div class="lr-role">Graduate Research Assistant</div>
-              <div class="lr-desc">Conduct research in human factors and healthcare applications under the supervision of Prof. Denny Yu. Investigate human performance and behavior using physiological, behavioral, and multimodal data, with a focus on physiological sensing, healthcare human–robot interaction, and AI-assisted assessment of human performance.</div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#111113"/>
+                  <path d="M7 23H14L17.5 14L22 31L26 18L29.5 23H37" stroke="#CFB991" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Healthcare Ergonomics Analytics Laboratory (HEAL), Purdue University</div>
+                <div class="lr-role">Graduate Research Assistant</div>
+                <div class="lr-desc">Conduct research in human factors and healthcare applications under the supervision of Prof. Denny Yu. Investigate human performance and behavior using physiological, behavioral, and multimodal data, with a focus on physiological sensing, healthcare human–robot interaction, and AI-assisted assessment of human performance.</div>
+              </div>
             </div>
           </div>
+
           <div class="list-row">
             <div class="lr-date">Apr 2025 — Aug 2026<span class="lr-loc">South Korea</span></div>
-            <div>
-              <div class="lr-org">National Medical Center (NMC) Research Project</div>
-              <div class="lr-role">Researcher</div>
-              <div class="lr-desc">Conducted statistical modeling of demand for essential healthcare services and infectious disease care under hypothetical pandemic scenarios, contributing to quantitative modeling for healthcare demand and pandemic preparedness.</div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#153E4D"/>
+                  <rect x="19" y="11" width="6" height="22" rx="1.5" fill="#FFFFFF"/>
+                  <rect x="11" y="19" width="22" height="6" rx="1.5" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">National Medical Center (NMC) Research Project</div>
+                <div class="lr-role">Researcher</div>
+                <div class="lr-desc">Conducted statistical modeling of demand for essential healthcare services and infectious disease care under hypothetical pandemic scenarios, contributing to quantitative modeling for healthcare demand and pandemic preparedness.</div>
+              </div>
             </div>
           </div>
+
           <div class="list-row">
             <div class="lr-date">Jun — Aug 2025<span class="lr-loc">West Lafayette, IN</span></div>
-            <div>
-              <div class="lr-org">Healthcare Ergonomics Analytics Laboratory (HEAL), Purdue University</div>
-              <div class="lr-role">Visiting Researcher</div>
-              <div class="lr-desc">Analyzed multimodal driving data, including EEG, ECG, and subjective measures, from a Purdue–Ford collaboration investigating driver alertness; evaluated the effects of multisensory stimulation on driver vigilance using physiological and subjective measures.</div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#111113"/>
+                  <path d="M7 23H14L17.5 14L22 31L26 18L29.5 23H37" stroke="#CFB991" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Healthcare Ergonomics Analytics Laboratory (HEAL), Purdue University</div>
+                <div class="lr-role">Visiting Researcher</div>
+                <div class="lr-desc">Analyzed multimodal driving data, including EEG, ECG, and subjective measures, from a Purdue–Ford collaboration investigating driver alertness; evaluated the effects of multisensory stimulation on driver vigilance using physiological and subjective measures.</div>
+              </div>
             </div>
           </div>
+
           <div class="list-row">
             <div class="lr-date">Jun — Aug 2023<span class="lr-loc">Seoul, South Korea</span></div>
-            <div>
-              <div class="lr-org">KOUNOSOFT (Industry–University Cooperation)</div>
-              <div class="lr-role">Research Intern</div>
-              <div class="lr-desc">Built a raw-data processing pipeline for a security firm's counterfeit-identification model, using MODE360 for image capture and preprocessing.</div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#1F242D"/>
+                  <path d="M14 12V32M14 22L28 12M19 19L30 32" stroke="#E4E4E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">KOUNOSOFT (Industry–University Cooperation)</div>
+                <div class="lr-role">Research Intern</div>
+                <div class="lr-desc">Built a raw-data processing pipeline for a security firm's counterfeit-identification model, using MODE360 for image capture and preprocessing.</div>
+                <a class="lr-link" href="https://github.com/jihwanbae22/Industry-University-Collaboration-at-kounosoft-" target="_blank" rel="noopener">GitHub Repository ↗</a>
+              </div>
             </div>
           </div>
+
           <div class="list-row">
             <div class="lr-date">Dec 2022 — Feb 2023<span class="lr-loc">Daejeon, South Korea</span></div>
-            <div>
-              <div class="lr-org">Data Science &amp; Artificial Intelligence Laboratory (DSAIL), KAIST</div>
-              <div class="lr-role">Research Intern</div>
-              <div class="lr-desc">Reviewed research on representation learning, recommendation systems, and graph-based machine learning; contributed to research activities related to conceptual representation and inference in artificial intelligence.</div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#004191"/>
+                  <line x1="14" y1="15" x2="30" y2="15" stroke="#93C5FD" stroke-width="1.6"/>
+                  <line x1="14" y1="15" x2="22" y2="30" stroke="#93C5FD" stroke-width="1.6"/>
+                  <line x1="30" y1="15" x2="22" y2="30" stroke="#93C5FD" stroke-width="1.6"/>
+                  <circle cx="14" cy="15" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="30" cy="15" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="22" cy="30" r="3.5" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Data Science &amp; Artificial Intelligence Laboratory (DSAIL), KAIST</div>
+                <div class="lr-role">Research Intern</div>
+                <div class="lr-desc">Reviewed research on representation learning, recommendation systems, and graph-based machine learning; contributed to research activities related to conceptual representation and inference in artificial intelligence.</div>
+                <a class="lr-link" href="https://github.com/jihwanbae22/KAIST_2022_Winter_Intern" target="_blank" rel="noopener">GitHub Repository ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block-head spaced">
+          <span class="block-num">02</span>
+          <h2>Education</h2>
+        </div>
+        <div class="list-rows">
+          <div class="list-row">
+            <div class="lr-date">Aug 2026 — Present<span class="lr-loc">West Lafayette, IN, USA</span></div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#111113"/>
+                  <rect x="2.5" y="2.5" width="39" height="39" rx="4" stroke="#CFB991" stroke-width="1.2" stroke-opacity="0.65"/>
+                  <path d="M13 33V11H24.5C29.4 11 32.5 13.7 32.5 18.2C32.5 22.8 29.4 25.5 24.5 25.5H19V33H13ZM19 20.6H23.7C25.7 20.6 26.8 19.7 26.8 18.2C26.8 16.7 25.7 15.8 23.7 15.8H19V20.6Z" fill="#CFB991"/>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Purdue University</div>
+                <div class="lr-role">Ph.D. in Industrial Engineering (Human Factors), Expected May 2030</div>
+                <div class="lr-desc">Edwardson School of Industrial Engineering · Healthcare Ergonomics Analytics Laboratory (HEAL) · Advisor: Prof. Denny Yu.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-row">
+            <div class="lr-date">Sep 2024 — Aug 2026<span class="lr-loc">Daejeon, South Korea</span></div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#004191"/>
+                  <text x="22" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.06em">KAIST</text>
+                  <rect x="8" y="30.5" width="28" height="1.5" fill="#7CC4FA"/>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Korea Advanced Institute of Science and Technology (KAIST)</div>
+                <div class="lr-role">M.S. in Data Science</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-row">
+            <div class="lr-date">Mar 2019 — Aug 2024<span class="lr-loc">Seoul, South Korea</span></div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#8B0029"/>
+                  <path d="M22 8L33 12.2V22.5C33 28.6 28.3 33.4 22 36C15.7 33.4 11 28.6 11 22.5V12.2L22 8Z" stroke="#F4E3C1" stroke-width="1.4" fill="none"/>
+                  <text x="22" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.04em">KU</text>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Korea University</div>
+                <div class="lr-role">B.S. in Industrial &amp; Management Engineering · B.E. in Artificial Intelligence</div>
+                <div class="lr-desc">Leave of absence due to mandatory military service (March 2021 – September 2022).</div>
+              </div>
             </div>
           </div>
         </div>
@@ -979,43 +1142,131 @@
     </div>
   </div>
 
-  <!-- VIEW: AWARDS (BLACK HEADER -> WHITE BODY) -->
-  <div id="view-awards" class="view-panel">
+  <!-- VIEW 3: CREDENTIALS (MERGED AWARDS + SKILLS & CERTIFICATES) -->
+  <div id="view-credentials" class="view-panel">
     <div class="sub-dark-header">
       <div class="wrap">
-        <span class="sh-eyebrow">Honors &amp; Scholarships</span>
-        <h1>Awards</h1>
+        <span class="sh-eyebrow">Honors · Scholarships · Technical Stack · Certificates</span>
+        <h1>Credentials</h1>
       </div>
     </div>
     <div class="sub-light-body">
       <div class="wrap">
+        <div class="block-head">
+          <span class="block-num">01</span>
+          <h2>Honors &amp; Awards</h2>
+        </div>
         <div class="list-rows">
           <div class="list-row">
             <div class="lr-date">2026 — 2030<span class="lr-loc">Purdue University</span></div>
-            <div>
-              <div class="lr-org">Burrer Family Award</div>
-              <div class="lr-desc">Four-year scholarship awarded by the Edwardson School of Industrial Engineering in recognition of outstanding scholarly potential.</div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#111113"/>
+                  <rect x="2.5" y="2.5" width="39" height="39" rx="4" stroke="#CFB991" stroke-width="1.2" stroke-opacity="0.65"/>
+                  <path d="M13 33V11H24.5C29.4 11 32.5 13.7 32.5 18.2C32.5 22.8 29.4 25.5 24.5 25.5H19V33H13ZM19 20.6H23.7C25.7 20.6 26.8 19.7 26.8 18.2C26.8 16.7 25.7 15.8 23.7 15.8H19V20.6Z" fill="#CFB991"/>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Burrer Family Award</div>
+                <div class="lr-desc">Four-year scholarship awarded by the Edwardson School of Industrial Engineering in recognition of outstanding scholarly potential.</div>
+              </div>
             </div>
           </div>
+
           <div class="list-row">
             <div class="lr-date">2023<span class="lr-loc">Korea University</span></div>
-            <div>
-              <div class="lr-org">Veritas Research Scholarship</div>
-              <div class="lr-desc">Selected in recognition of outstanding research achievement.</div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#8B0029"/>
+                  <path d="M22 8L33 12.2V22.5C33 28.6 28.3 33.4 22 36C15.7 33.4 11 28.6 11 22.5V12.2L22 8Z" stroke="#F4E3C1" stroke-width="1.4" fill="none"/>
+                  <text x="22" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.04em">KU</text>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Veritas Research Scholarship</div>
+                <div class="lr-desc">Selected in recognition of outstanding research achievement.</div>
+              </div>
             </div>
           </div>
+
           <div class="list-row">
             <div class="lr-date">2020 · 2022 · 2023<span class="lr-loc">Korea University</span></div>
-            <div>
-              <div class="lr-org">Semester High Honors</div>
-              <div class="lr-desc">Recognized for outstanding academic performance across three semesters.</div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#8B0029"/>
+                  <path d="M22 8L33 12.2V22.5C33 28.6 28.3 33.4 22 36C15.7 33.4 11 28.6 11 22.5V12.2L22 8Z" stroke="#F4E3C1" stroke-width="1.4" fill="none"/>
+                  <text x="22" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.04em">KU</text>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Semester High Honors</div>
+                <div class="lr-desc">Recognized for outstanding academic performance across three semesters.</div>
+              </div>
             </div>
           </div>
+
           <div class="list-row">
             <div class="lr-date">2019<span class="lr-loc">NAVER Connect Foundation</span></div>
-            <div>
-              <div class="lr-org">Veritas Educational Scholarship</div>
-              <div class="lr-desc">Selected for an iOS development education program.</div>
+            <div class="org-row-head">
+              <div class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="6" fill="#03C75A"/>
+                  <path d="M14 31V13H19.4L24.6 21.4V13H30V31H24.6L19.4 22.6V31H14Z" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div>
+                <div class="lr-org">Veritas Educational Scholarship</div>
+                <div class="lr-desc">Selected for an iOS development education program.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block-head spaced">
+          <span class="block-num">02</span>
+          <h2>Technical Skills &amp; Certificates</h2>
+        </div>
+        <div class="skills-cards">
+          <div class="skill-card">
+            <div class="sc-label">Core Stack</div>
+            <div class="sc-title">Programming &amp; Data Analysis</div>
+            <div class="tag-list">
+              <span class="skill-tag primary">Python</span>
+              <span class="skill-tag primary">R</span>
+              <span class="skill-tag primary">MATLAB</span>
+              <span class="skill-tag primary">SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="sc-label">Additional &amp; Scientific</div>
+            <div class="sc-title">Systems &amp; Documentation</div>
+            <div class="tag-list">
+              <span class="skill-tag">C</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">Swift</span>
+              <span class="skill-tag">LaTeX</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="sc-label">Certifications</div>
+            <div class="sc-title">Certificates</div>
+            <ul class="cert-list">
+              <li>Oracle Certified Professional, Java SE 6 Programmer</li>
+              <li>Advanced Data Analytics Semi-Professional (ADsP)</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <div class="sc-label">Communication</div>
+            <div class="sc-title">Languages</div>
+            <div class="tag-list">
+              <span class="skill-tag primary">Korean — Native</span>
+              <span class="skill-tag">English — Fluent</span>
             </div>
           </div>
         </div>
@@ -1023,26 +1274,7 @@
     </div>
   </div>
 
-  <!-- VIEW: ABOUT (BLACK HEADER -> WHITE BODY, NO METADATA SIDEBAR, NO SKILLS) -->
-  <div id="view-about" class="view-panel">
-    <div class="sub-dark-header">
-      <div class="wrap">
-        <span class="sh-eyebrow">Research Focus &amp; Background</span>
-        <h1>About</h1>
-      </div>
-    </div>
-    <div class="sub-light-body">
-      <div class="wrap">
-        <div class="about-prose">
-          <p><strong>I study how people perform, adapt, and make decisions in complex healthcare systems.</strong> My current work focuses on healthcare human–robot interaction, physiological sensing, and AI-assisted assessment of human performance.</p>
-          <p>My research draws on both behavioral evidence and physiological signals. I have worked with multimodal data including EEG, ECG, and subjective measures, as well as econometric models of healthcare choice and quantitative models for pandemic preparedness.</p>
-          <p>Open to conversations on human factors, behavioral modeling, experimental design, and healthcare analytics — or just about the last paper that made you think twice.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- VIEW: OUTSIDE OF LAB (BLACK HEADER -> WHITE BODY, 4 CARDS) -->
+  <!-- VIEW 4: OUTSIDE OF LAB -->
   <div id="view-outside" class="view-panel">
     <div class="sub-dark-header">
       <div class="wrap">
@@ -1126,98 +1358,7 @@
       navToggle.textContent = open ? 'Close' : 'Menu';
     });
 
-    // 4. Monochrome Artwork Renderer
-    function drawMonochromeArtwork(canvas, work) {
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width, h = canvas.height;
-      ctx.fillStyle = '#131315';
-      ctx.fillRect(0, 0, w, h);
-
-      for (let i = 0; i < 1400; i++) {
-        ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.022})`;
-        ctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
-      }
-
-      const mx = 52, my = 46, mw = w - mx * 2, mh = h - my * 2;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(mx, my, mw, mh);
-      ctx.clip();
-
-      if (work.artStyle === 'waves') {
-        for (let row = 0; row < 20; row++) {
-          const y0 = my + 26 + row * ((mh - 52) / 19);
-          ctx.beginPath();
-          ctx.strokeStyle = row === 9 ? '#FFFFFF' : (row % 3 === 0 ? 'rgba(255,255,255,0.58)' : 'rgba(255,255,255,0.18)');
-          ctx.lineWidth = row === 9 ? 2.2 : 1.1;
-          for (let x = mx + 12; x <= mx + mw - 12; x += 5) {
-            const t = (x - mx) / mw;
-            const env = Math.sin(t * Math.PI);
-            const y = y0 + Math.sin(t * 14 + row * 0.55) * 14 * env + Math.cos(t * 27 - row * 0.3) * 4 * env;
-            if (x === mx + 12) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-        }
-      } else if (work.artStyle === 'nested') {
-        [
-          [0.08, 0.08, 0.84, 0.84, '#1F1F23'],
-          [0.18, 0.16, 0.64, 0.68, '#323238'],
-          [0.29, 0.25, 0.42, 0.50, '#E4E4E7'],
-          [0.39, 0.36, 0.22, 0.28, '#131315']
-        ].forEach(([rx, ry, rw, rh, col]) => {
-          ctx.fillStyle = col;
-          ctx.fillRect(mx + mw * rx, my + mh * ry, mw * rw, mh * rh);
-        });
-      } else if (work.artStyle === 'arcs') {
-        for (let r = 30; r < 520; r += 22) {
-          ctx.beginPath();
-          ctx.arc(mx + mw * 0.2, my + mh * 0.86, r, -Math.PI * 0.52, 0.08);
-          ctx.strokeStyle = r % 88 === 30 ? '#FFFFFF' : 'rgba(255,255,255,0.20)';
-          ctx.lineWidth = r % 88 === 30 ? 2 : 1;
-          ctx.stroke();
-        }
-        ctx.fillStyle = '#F4F4F5';
-        ctx.beginPath();
-        ctx.arc(mx + mw * 0.72, my + mh * 0.34, 48, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (work.artStyle === 'grid') {
-        const cols = 8, rows = 6;
-        const cw = (mw - 48) / cols, ch = (mh - 40) / rows;
-        for (let i = 0; i < cols; i++) {
-          for (let j = 0; j < rows; j++) {
-            const x = mx + 24 + i * cw, y = my + 20 + j * ch;
-            ctx.strokeStyle = 'rgba(255,255,255,0.09)';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(x, y, cw, ch);
-            if ((i + j) % 3 === 0) {
-              ctx.fillStyle = (i * j) % 2 === 0 ? '#E4E4E7' : '#2C2C32';
-              ctx.fillRect(x + 7, y + 7, cw - 14, ch - 14);
-            } else if ((i + j) % 2 === 1) {
-              ctx.beginPath();
-              ctx.arc(x + cw / 2, y + ch / 2, Math.min(cw, ch) * 0.18, 0, Math.PI * 2);
-              ctx.fillStyle = 'rgba(255,255,255,0.42)';
-              ctx.fill();
-            }
-          }
-        }
-      } else {
-        [
-          { y: 0.08, h: 0.34, col: '#27272A' },
-          { y: 0.45, h: 0.22, col: '#E4E4E7' },
-          { y: 0.70, h: 0.22, col: '#3F3F46' }
-        ].forEach(b => {
-          ctx.fillStyle = b.col;
-          ctx.fillRect(mx + 28, my + mh * b.y, mw - 56, mh * b.h);
-        });
-      }
-      ctx.restore();
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(mx, my, mw, mh);
-    }
-
-    // 5. Build Works Showcase
+    // 4. Build Research Showcase with Real Extracted Paper Figures
     const track = document.getElementById('worksTrack');
     const pillsWrap = document.getElementById('worksPills');
     const counterEl = document.getElementById('worksCounter');
@@ -1245,10 +1386,7 @@
       card.innerHTML = `
         <div class="artwork-frame">
           <div class="artwork-mat">
-            ${w.image
-              ? `<img class="artwork-canvas" src="${w.image}" alt="${w.title}" style="object-fit:cover;" />`
-              : `<canvas class="artwork-canvas" width="760" height="570"></canvas>`
-            }
+            <img class="artwork-img" src="${w.image}" alt="${w.title}" loading="${idx < 3 ? 'eager' : 'lazy'}" />
           </div>
         </div>
         <div class="artwork-placard">
@@ -1261,8 +1399,6 @@
           <div class="placard-cta">Open details →</div>
         </div>
       `;
-
-      if (!w.image) drawMonochromeArtwork(card.querySelector('canvas'), w);
 
       card.addEventListener('click', () => navigate(`work/${w.id}`));
       card.addEventListener('keydown', (e) => {
@@ -1318,8 +1454,7 @@
     document.getElementById('galPrev').addEventListener('click', () => scrollToCard(activeCardIdx - 1));
     document.getElementById('galNext').addEventListener('click', () => scrollToCard(activeCardIdx + 1));
 
-    // 6. Work Detail Renderer
-    const detailCanvas = document.getElementById('detailCanvas');
+    // 5. Work Detail Renderer
     const detailImg = document.getElementById('detailImg');
     const detailNum = document.getElementById('detailNum');
     const detailTitle = document.getElementById('detailTitle');
@@ -1335,19 +1470,11 @@
       detailMeta.innerHTML = `<strong>${w.authors}</strong><br>${w.venue}`;
       detailMedium.textContent = w.medium;
       detailDesc.textContent = w.description;
-      if (w.image) {
-        detailCanvas.style.display = 'none';
-        detailImg.style.display = 'block';
-        detailImg.src = w.image;
-        detailImg.alt = w.title;
-      } else {
-        detailImg.style.display = 'none';
-        detailCanvas.style.display = 'block';
-        drawMonochromeArtwork(detailCanvas, w);
-      }
+      detailImg.src = w.image;
+      detailImg.alt = w.title;
     }
 
-    document.getElementById('backToWorks').addEventListener('click', () => navigate('works'));
+    document.getElementById('backToOverview').addEventListener('click', () => navigate('overview'));
     document.getElementById('detailPrev').addEventListener('click', () => {
       const prev = (currentDetailIdx - 1 + WORKS.length) % WORKS.length;
       navigate(`work/${WORKS[prev].id}`);
@@ -1361,34 +1488,32 @@
       if (w) copyText(w.citation, 'Citation copied');
     });
 
-    // 7. In-Page SPA Hash Router
+    // 6. In-Page SPA Hash Router (4 clean tabs)
     const views = {
-      works: document.getElementById('view-works'),
+      overview: document.getElementById('view-overview'),
       detail: document.getElementById('view-detail'),
-      education: document.getElementById('view-education'),
       experience: document.getElementById('view-experience'),
-      awards: document.getElementById('view-awards'),
-      about: document.getElementById('view-about'),
+      credentials: document.getElementById('view-credentials'),
       outside: document.getElementById('view-outside')
     };
 
     function applyRoute(rawHash) {
-      const route = (rawHash || '').replace(/^#\/?/, '') || 'works';
+      const route = (rawHash || '').replace(/^#\/?/, '') || 'overview';
       Object.values(views).forEach(v => v.classList.remove('active'));
 
-      let activeTab = 'works';
+      let activeTab = 'overview';
       if (route.startsWith('work/')) {
         const id = route.slice(5);
         const idx = WORKS.findIndex(w => w.id === id);
         renderDetail(idx >= 0 ? idx : 0);
         views.detail.classList.add('active');
-        activeTab = 'works';
+        activeTab = 'overview';
       } else if (views[route]) {
         views[route].classList.add('active');
         activeTab = route;
       } else {
-        views.works.classList.add('active');
-        activeTab = 'works';
+        views.overview.classList.add('active');
+        activeTab = 'overview';
       }
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -1400,7 +1525,7 @@
       navToggle.textContent = 'Menu';
       window.scrollTo({ top: 0, behavior: 'instant' });
 
-      if (activeTab === 'works' && !route.startsWith('work/')) {
+      if (activeTab === 'overview' && !route.startsWith('work/')) {
         requestAnimationFrame(updateDepthAndActive);
       }
     }
@@ -1419,7 +1544,7 @@
     });
 
     window.addEventListener('hashchange', () => applyRoute(window.location.hash));
-    applyRoute(window.location.hash || '#works');
+    applyRoute(window.location.hash || '#overview');
   })();
 </script>
 </body>
