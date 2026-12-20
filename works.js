@@ -28,6 +28,7 @@ window.EXHIBITION_WORKS = [
     ],
     citation:
       "Bae, J., Nasir, M., Pitts, B., & Yu, D. Within-Participant Associations of Heart Rate Variability and EEG With Self-Reported Alertness and Mood During In-Vehicle Multisensory Stimulation. Ergonomics, under review.",
+    thumbnail: "img/thumb_hrv_eeg.jpg",
     image: "img/fig_ergonomics.png",
     figureCaption: "Period-specific within-participant concurrent associations of RMSSD and EEG engagement index with changes in self-reported mood and alertness."
   },
@@ -57,6 +58,7 @@ window.EXHIBITION_WORKS = [
     ],
     citation:
       "Bae, J., Kim, J., & Lee, T. Modeling Experience Effects from Related but Non-Identical Choice Contexts. Journal of Choice Modelling, under review.",
+    thumbnail: "img/thumb_choice.jpg",
     image: "img/fig_jocm.png",
     figureCaption: "Bi-level Outer (CMA-ES) and Inner (MLE) optimization architecture for constructing and estimating cross-context experience effects."
   },
