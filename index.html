@@ -165,11 +165,7 @@
     flex-shrink: 0;
   }
 
-  nav.links {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-  }
+  nav.links { display: flex; align-items: center; gap: 26px; }
   .nav-tab {
     background: none;
     border: none;
@@ -232,20 +228,13 @@
   .mobile-menu.open { display: flex; }
 
   /* INNER VIEW STAGE */
-  #app-stage {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
+  #app-stage { flex: 1; display: flex; flex-direction: column; }
   .view-panel {
     display: none;
     flex: 1;
     animation: viewFade 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .view-panel.active {
-    display: flex;
-    flex-direction: column;
-  }
+  .view-panel.active { display: flex; flex-direction: column; }
   @keyframes viewFade {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
@@ -253,7 +242,7 @@
 
   .wrap { max-width: var(--max); width: 100%; margin: 0 auto; padding: 0 28px; }
 
-  /* ==================== OVERVIEW (MERGED ABOUT + RESEARCH) ==================== */
+  /* ==================== OVERVIEW (MERGED ABOUT + RESEARCH & PROJECTS) ==================== */
   .hero-light-strip {
     background: var(--bg);
     color: var(--ink);
@@ -285,20 +274,10 @@
     color: var(--ink);
   }
   h1.title span { color: var(--ink-muted); font-weight: 500; }
-  .hero-bio {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 58ch;
-  }
-  .hero-bio p {
-    font-size: 15px;
-    color: var(--ink-soft);
-    line-height: 1.74;
-  }
+  .hero-bio { display: flex; flex-direction: column; gap: 14px; max-width: 58ch; }
+  .hero-bio p { font-size: 15px; color: var(--ink-soft); line-height: 1.74; }
   .hero-bio strong { color: var(--ink); font-weight: 600; }
 
-  /* Larger, Prominent Editorial Portrait */
   .portrait-card {
     justify-self: end;
     width: 100%;
@@ -323,11 +302,7 @@
     align-items: baseline;
     gap: 8px;
   }
-  .pf-role {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink);
-  }
+  .pf-role { font-size: 12.5px; font-weight: 600; color: var(--ink); }
   .pf-loc {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
@@ -336,7 +311,7 @@
     letter-spacing: 0.05em;
   }
 
-  /* BLACK RESEARCH SHOWCASE BAND */
+  /* BLACK RESEARCH & PROJECTS SHOWCASE BAND */
   .works-band {
     padding: 48px 0 64px;
     background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.055), transparent 72%), var(--dark-bg);
@@ -543,12 +518,7 @@
     padding: 48px 0 84px;
   }
 
-  .block-head {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin-bottom: 22px;
-  }
+  .block-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
   .block-head.spaced { margin-top: 56px; }
   .block-num {
     font-family: 'JetBrains Mono', monospace;
@@ -588,6 +558,9 @@
     padding: 9px 15px;
     cursor: pointer;
     transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .light-btn:hover { background: var(--ink); color: #FFFFFF; }
   .light-btn.solid {
@@ -622,8 +595,8 @@
   .detail-meta {
     font-size: 14.5px;
     color: var(--ink-soft);
-    padding-bottom: 18px;
-    margin-bottom: 18px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
     border-bottom: 1px solid var(--line);
     line-height: 1.65;
   }
@@ -637,27 +610,70 @@
     margin-bottom: 14px;
   }
   .detail-desc {
-    font-size: 15.5px;
+    font-size: 15px;
     color: var(--ink-soft);
-    line-height: 1.78;
-    margin-bottom: 28px;
+    line-height: 1.76;
+    margin-bottom: 20px;
+  }
+  .detail-outputs {
+    list-style: none;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .detail-outputs li {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .detail-outputs li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    background: var(--ink);
   }
   .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
-  /* INSTITUTION / ORG LOGO BADGES */
-  .org-row-head { display: flex; align-items: flex-start; gap: 16px; }
+  /* OFFICIAL INSTITUTION / ORG LOGO FRAMES */
+  .org-row-head { display: flex; align-items: flex-start; gap: 18px; }
   .org-logo {
-    width: 44px;
-    height: 44px;
+    width: 54px;
+    height: 54px;
     flex-shrink: 0;
-    border-radius: 6px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    padding: 7px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 2px;
-    box-shadow: 0 2px 8px rgba(15, 15, 16, 0.08);
+    margin-top: 1px;
+    box-shadow: 0 2px 8px rgba(15, 15, 16, 0.05);
   }
-  .org-logo svg { width: 100%; height: 100%; display: block; border-radius: 6px; }
+  .org-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .org-logo.solid-badge {
+    padding: 0;
+    border: none;
+    overflow: hidden;
+  }
+  .org-logo.solid-badge svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
 
   /* Crisp Light Reading Rows */
   .list-rows { display: flex; flex-direction: column; }
@@ -713,11 +729,7 @@
   }
 
   /* Skills & Certificates Grid */
-  .skills-cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
+  .skills-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .skill-card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -765,22 +777,34 @@
     background: var(--ink);
   }
 
-  /* Outside of Lab 2x2 Grid */
-  .outside-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
+  /* Outside of Lab 2x2 Grid with Minimalist Icons */
+  .outside-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .outside-card {
     background: var(--surface);
     border: 1px solid var(--line);
     padding: 28px 26px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
   .outside-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .oc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .oc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #111113;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .oc-icon svg { width: 20px; height: 20px; }
   .oc-num {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
@@ -884,7 +908,7 @@
 <!-- INNER FRAME STAGE -->
 <main id="app-stage">
 
-  <!-- VIEW 1: OVERVIEW (MERGED ABOUT + LARGE PORTRAIT + RESEARCH SHOWCASE) -->
+  <!-- VIEW 1: OVERVIEW (ABOUT + LARGE PORTRAIT + DEDUPLICATED RESEARCH & PROJECTS) -->
   <div id="view-overview" class="view-panel active">
     <div class="hero-light-strip">
       <div class="wrap">
@@ -911,8 +935,8 @@
     <section class="works-band">
       <div class="works-head">
         <div>
-          <div class="works-label">Selected Papers &amp; Projects · 2025 — 2027</div>
-          <h2 class="works-title">Research</h2>
+          <div class="works-label">Selected Works · Research &amp; Side Projects</div>
+          <h2 class="works-title">Research &amp; Projects</h2>
         </div>
         <div class="works-nav">
           <div id="worksPills" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
@@ -929,7 +953,7 @@
 
       <div class="works-foot">
         <span>Click any work to open · Scroll or use arrows to browse</span>
-        <span id="worksCounter">01 / 07</span>
+        <span id="worksCounter">01 / 06</span>
       </div>
     </section>
   </div>
@@ -961,17 +985,15 @@
             <div class="detail-meta" id="detailMeta"></div>
             <div class="detail-medium" id="detailMedium"></div>
             <p class="detail-desc" id="detailDesc"></p>
-            <div class="detail-actions">
-              <button class="light-btn solid" id="detailCopyCite" type="button">Copy Citation</button>
-              <a class="light-btn" href="mailto:jihwan@purdue.edu">Email About This Work</a>
-            </div>
+            <ul class="detail-outputs" id="detailOutputs"></ul>
+            <div class="detail-actions" id="detailActions"></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- VIEW 2: EXPERIENCE (MERGED RESEARCH EXPERIENCE + EDUCATION WITH LOGOS) -->
+  <!-- VIEW 2: EXPERIENCE & EDUCATION (WITH OFFICIAL SCHOOL LOGOS) -->
   <div id="view-experience" class="view-panel">
     <div class="sub-dark-header">
       <div class="wrap">
@@ -989,11 +1011,8 @@
           <div class="list-row">
             <div class="lr-date">Aug 2026 — Present<span class="lr-loc">West Lafayette, IN</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#111113"/>
-                  <path d="M7 23H14L17.5 14L22 31L26 18L29.5 23H37" stroke="#CFB991" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/purdue.svg" alt="Purdue University logo" />
               </div>
               <div>
                 <div class="lr-org">Healthcare Ergonomics Analytics Laboratory (HEAL), Purdue University</div>
@@ -1006,11 +1025,11 @@
           <div class="list-row">
             <div class="lr-date">Apr 2025 — Aug 2026<span class="lr-loc">South Korea</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#153E4D"/>
-                  <rect x="19" y="11" width="6" height="22" rx="1.5" fill="#FFFFFF"/>
-                  <rect x="11" y="19" width="22" height="6" rx="1.5" fill="#FFFFFF"/>
+              <div class="org-logo solid-badge" aria-hidden="true">
+                <svg viewBox="0 0 54 54" fill="none">
+                  <rect width="54" height="54" rx="8" fill="#153E4D"/>
+                  <rect x="23" y="13" width="8" height="28" rx="1.5" fill="#FFFFFF"/>
+                  <rect x="13" y="23" width="28" height="8" rx="1.5" fill="#FFFFFF"/>
                 </svg>
               </div>
               <div>
@@ -1024,11 +1043,8 @@
           <div class="list-row">
             <div class="lr-date">Jun — Aug 2025<span class="lr-loc">West Lafayette, IN</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#111113"/>
-                  <path d="M7 23H14L17.5 14L22 31L26 18L29.5 23H37" stroke="#CFB991" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/purdue.svg" alt="Purdue University logo" />
               </div>
               <div>
                 <div class="lr-org">Healthcare Ergonomics Analytics Laboratory (HEAL), Purdue University</div>
@@ -1041,10 +1057,10 @@
           <div class="list-row">
             <div class="lr-date">Jun — Aug 2023<span class="lr-loc">Seoul, South Korea</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#1F242D"/>
-                  <path d="M14 12V32M14 22L28 12M19 19L30 32" stroke="#E4E4E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <div class="org-logo solid-badge" aria-hidden="true">
+                <svg viewBox="0 0 54 54" fill="none">
+                  <rect width="54" height="54" rx="8" fill="#18181B"/>
+                  <path d="M18 15V39M18 27L35 15M24 23L36 39" stroke="#F4F4F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </div>
               <div>
@@ -1059,16 +1075,8 @@
           <div class="list-row">
             <div class="lr-date">Dec 2022 — Feb 2023<span class="lr-loc">Daejeon, South Korea</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#004191"/>
-                  <line x1="14" y1="15" x2="30" y2="15" stroke="#93C5FD" stroke-width="1.6"/>
-                  <line x1="14" y1="15" x2="22" y2="30" stroke="#93C5FD" stroke-width="1.6"/>
-                  <line x1="30" y1="15" x2="22" y2="30" stroke="#93C5FD" stroke-width="1.6"/>
-                  <circle cx="14" cy="15" r="3.5" fill="#FFFFFF"/>
-                  <circle cx="30" cy="15" r="3.5" fill="#FFFFFF"/>
-                  <circle cx="22" cy="30" r="3.5" fill="#FFFFFF"/>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/kaist.svg" alt="KAIST logo" />
               </div>
               <div>
                 <div class="lr-org">Data Science &amp; Artificial Intelligence Laboratory (DSAIL), KAIST</div>
@@ -1088,12 +1096,8 @@
           <div class="list-row">
             <div class="lr-date">Aug 2026 — Present<span class="lr-loc">West Lafayette, IN, USA</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#111113"/>
-                  <rect x="2.5" y="2.5" width="39" height="39" rx="4" stroke="#CFB991" stroke-width="1.2" stroke-opacity="0.65"/>
-                  <path d="M13 33V11H24.5C29.4 11 32.5 13.7 32.5 18.2C32.5 22.8 29.4 25.5 24.5 25.5H19V33H13ZM19 20.6H23.7C25.7 20.6 26.8 19.7 26.8 18.2C26.8 16.7 25.7 15.8 23.7 15.8H19V20.6Z" fill="#CFB991"/>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/purdue.svg" alt="Purdue University logo" />
               </div>
               <div>
                 <div class="lr-org">Purdue University</div>
@@ -1106,12 +1110,8 @@
           <div class="list-row">
             <div class="lr-date">Sep 2024 — Aug 2026<span class="lr-loc">Daejeon, South Korea</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#004191"/>
-                  <text x="22" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.06em">KAIST</text>
-                  <rect x="8" y="30.5" width="28" height="1.5" fill="#7CC4FA"/>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/kaist.svg" alt="KAIST logo" />
               </div>
               <div>
                 <div class="lr-org">Korea Advanced Institute of Science and Technology (KAIST)</div>
@@ -1123,12 +1123,8 @@
           <div class="list-row">
             <div class="lr-date">Mar 2019 — Aug 2024<span class="lr-loc">Seoul, South Korea</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#8B0029"/>
-                  <path d="M22 8L33 12.2V22.5C33 28.6 28.3 33.4 22 36C15.7 33.4 11 28.6 11 22.5V12.2L22 8Z" stroke="#F4E3C1" stroke-width="1.4" fill="none"/>
-                  <text x="22" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.04em">KU</text>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/korea_univ.svg" alt="Korea University logo" />
               </div>
               <div>
                 <div class="lr-org">Korea University</div>
@@ -1142,7 +1138,7 @@
     </div>
   </div>
 
-  <!-- VIEW 3: CREDENTIALS (MERGED AWARDS + SKILLS & CERTIFICATES) -->
+  <!-- VIEW 3: CREDENTIALS (AWARDS + SKILLS & CERTIFICATES WITH OFFICIAL LOGOS) -->
   <div id="view-credentials" class="view-panel">
     <div class="sub-dark-header">
       <div class="wrap">
@@ -1160,12 +1156,8 @@
           <div class="list-row">
             <div class="lr-date">2026 — 2030<span class="lr-loc">Purdue University</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#111113"/>
-                  <rect x="2.5" y="2.5" width="39" height="39" rx="4" stroke="#CFB991" stroke-width="1.2" stroke-opacity="0.65"/>
-                  <path d="M13 33V11H24.5C29.4 11 32.5 13.7 32.5 18.2C32.5 22.8 29.4 25.5 24.5 25.5H19V33H13ZM19 20.6H23.7C25.7 20.6 26.8 19.7 26.8 18.2C26.8 16.7 25.7 15.8 23.7 15.8H19V20.6Z" fill="#CFB991"/>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/purdue.svg" alt="Purdue University logo" />
               </div>
               <div>
                 <div class="lr-org">Burrer Family Award</div>
@@ -1177,12 +1169,8 @@
           <div class="list-row">
             <div class="lr-date">2023<span class="lr-loc">Korea University</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#8B0029"/>
-                  <path d="M22 8L33 12.2V22.5C33 28.6 28.3 33.4 22 36C15.7 33.4 11 28.6 11 22.5V12.2L22 8Z" stroke="#F4E3C1" stroke-width="1.4" fill="none"/>
-                  <text x="22" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.04em">KU</text>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/korea_univ.svg" alt="Korea University logo" />
               </div>
               <div>
                 <div class="lr-org">Veritas Research Scholarship</div>
@@ -1194,12 +1182,8 @@
           <div class="list-row">
             <div class="lr-date">2020 · 2022 · 2023<span class="lr-loc">Korea University</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#8B0029"/>
-                  <path d="M22 8L33 12.2V22.5C33 28.6 28.3 33.4 22 36C15.7 33.4 11 28.6 11 22.5V12.2L22 8Z" stroke="#F4E3C1" stroke-width="1.4" fill="none"/>
-                  <text x="22" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.04em">KU</text>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/korea_univ.svg" alt="Korea University logo" />
               </div>
               <div>
                 <div class="lr-org">Semester High Honors</div>
@@ -1211,11 +1195,8 @@
           <div class="list-row">
             <div class="lr-date">2019<span class="lr-loc">NAVER Connect Foundation</span></div>
             <div class="org-row-head">
-              <div class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="6" fill="#03C75A"/>
-                  <path d="M14 31V13H19.4L24.6 21.4V13H30V31H24.6L19.4 22.6V31H14Z" fill="#FFFFFF"/>
-                </svg>
+              <div class="org-logo">
+                <img src="img/logos/naver.svg" alt="NAVER logo" />
               </div>
               <div>
                 <div class="lr-org">Veritas Educational Scholarship</div>
@@ -1274,7 +1255,7 @@
     </div>
   </div>
 
-  <!-- VIEW 4: OUTSIDE OF LAB -->
+  <!-- VIEW 4: OUTSIDE OF LAB (WITH MINIMALIST HOBBY ICONS) -->
   <div id="view-outside" class="view-panel">
     <div class="sub-dark-header">
       <div class="wrap">
@@ -1286,22 +1267,69 @@
       <div class="wrap">
         <div class="outside-grid">
           <div class="outside-card">
-            <span class="oc-num">01</span>
+            <div class="oc-top">
+              <div class="oc-icon" aria-hidden="true">
+                <!-- Waves / Swimming Icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                  <path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                </svg>
+              </div>
+              <span class="oc-num">01</span>
+            </div>
             <div class="oc-title">Swimming &amp; Long Walks</div>
             <p class="oc-desc">Steady laps in the pool and unhurried walks to reset between experiments, modeling, and writing.</p>
           </div>
+
           <div class="outside-card">
-            <span class="oc-num">02</span>
+            <div class="oc-top">
+              <div class="oc-icon" aria-hidden="true">
+                <!-- Coffee & Art Frame Icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                  <line x1="6" y1="2" x2="6" y2="4"/>
+                  <line x1="10" y1="2" x2="10" y2="4"/>
+                  <line x1="14" y1="2" x2="14" y2="4"/>
+                </svg>
+              </div>
+              <span class="oc-num">02</span>
+            </div>
             <div class="oc-title">Art Museums, Reading &amp; Coffee</div>
             <p class="oc-desc">Visiting art museums, spending quiet hours reading, and always appreciating a good Americano.</p>
           </div>
+
           <div class="outside-card">
-            <span class="oc-num">03</span>
+            <div class="oc-top">
+              <div class="oc-icon" aria-hidden="true">
+                <!-- Strategy Board / Chess Grid Icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <line x1="3" y1="9" x2="21" y2="9"/>
+                  <line x1="3" y1="15" x2="21" y2="15"/>
+                  <line x1="9" y1="3" x2="9" y2="21"/>
+                  <line x1="15" y1="3" x2="15" y2="21"/>
+                  <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="oc-num">03</span>
+            </div>
             <div class="oc-title">Strategic Games</div>
             <p class="oc-desc">Drawn to games of strategy, imperfect information, and decision-making — including Chess, Go (Baduk), Poker, and League of Legends.</p>
           </div>
+
           <div class="outside-card">
-            <span class="oc-num">04</span>
+            <div class="oc-top">
+              <div class="oc-icon" aria-hidden="true">
+                <!-- Music / Band Icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"/>
+                  <circle cx="6" cy="18" r="3"/>
+                  <circle cx="18" cy="16" r="3"/>
+                </svg>
+              </div>
+              <span class="oc-num">04</span>
+            </div>
             <div class="oc-title">Band — Guitar &amp; Drums</div>
             <p class="oc-desc">Playing guitar and drums in a band — enjoying rhythm, ensemble dynamics, and making music with others.</p>
           </div>
@@ -1358,7 +1386,7 @@
       navToggle.textContent = open ? 'Close' : 'Menu';
     });
 
-    // 4. Build Research Showcase with Real Extracted Paper Figures
+    // 4. Build Research & Projects Showcase
     const track = document.getElementById('worksTrack');
     const pillsWrap = document.getElementById('worksPills');
     const counterEl = document.getElementById('worksCounter');
@@ -1454,13 +1482,15 @@
     document.getElementById('galPrev').addEventListener('click', () => scrollToCard(activeCardIdx - 1));
     document.getElementById('galNext').addEventListener('click', () => scrollToCard(activeCardIdx + 1));
 
-    // 5. Work Detail Renderer
+    // 5. Work Detail Renderer (Supports consolidated outputs + GitHub + Citation)
     const detailImg = document.getElementById('detailImg');
     const detailNum = document.getElementById('detailNum');
     const detailTitle = document.getElementById('detailTitle');
     const detailMeta = document.getElementById('detailMeta');
     const detailMedium = document.getElementById('detailMedium');
     const detailDesc = document.getElementById('detailDesc');
+    const detailOutputs = document.getElementById('detailOutputs');
+    const detailActions = document.getElementById('detailActions');
 
     function renderDetail(idx) {
       currentDetailIdx = (idx + WORKS.length) % WORKS.length;
@@ -1472,6 +1502,27 @@
       detailDesc.textContent = w.description;
       detailImg.src = w.image;
       detailImg.alt = w.title;
+
+      if (w.outputs && w.outputs.length) {
+        detailOutputs.style.display = 'flex';
+        detailOutputs.innerHTML = w.outputs.map(o => `<li>${o}</li>`).join('');
+      } else {
+        detailOutputs.style.display = 'none';
+      }
+
+      const btns = [];
+      if (w.citation) {
+        btns.push(`<button class="light-btn solid" id="detailCopyCite" type="button">Copy Citation</button>`);
+      }
+      if (w.github) {
+        btns.push(`<a class="light-btn solid" href="${w.github}" target="_blank" rel="noopener">GitHub Repository ↗</a>`);
+      }
+      btns.push(`<a class="light-btn" href="mailto:jihwan@purdue.edu">Email About This Work</a>`);
+      detailActions.innerHTML = btns.join('');
+
+      document.getElementById('detailCopyCite')?.addEventListener('click', () => {
+        copyText(w.citation, 'Citation copied');
+      });
     }
 
     document.getElementById('backToOverview').addEventListener('click', () => navigate('overview'));
@@ -1483,12 +1534,8 @@
       const next = (currentDetailIdx + 1) % WORKS.length;
       navigate(`work/${WORKS[next].id}`);
     });
-    document.getElementById('detailCopyCite').addEventListener('click', () => {
-      const w = WORKS[currentDetailIdx];
-      if (w) copyText(w.citation, 'Citation copied');
-    });
 
-    // 6. In-Page SPA Hash Router (4 clean tabs)
+    // 6. In-Page SPA Hash Router
     const views = {
       overview: document.getElementById('view-overview'),
       detail: document.getElementById('view-detail'),
