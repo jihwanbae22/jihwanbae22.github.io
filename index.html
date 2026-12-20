@@ -711,6 +711,70 @@
     background: var(--ink);
   }
 
+  /* In-Page PDF Document Viewer (Inner Frame) */
+  .doc-viewer-box {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .doc-viewer-head {
+    padding: 14px 20px;
+    background: #141416;
+    color: #F4F4F5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .doc-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .doc-tab-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #A1A1AA;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 11px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .doc-tab-btn:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.5); }
+  .doc-tab-btn.active {
+    background: #FFFFFF;
+    color: #0F0F10;
+    border-color: #FFFFFF;
+    font-weight: 500;
+  }
+  .doc-open-ext {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #D4D4D8;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 1px;
+  }
+  .doc-open-ext:hover { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+  .doc-iframe-wrap {
+    width: 100%;
+    height: 620px;
+    background: #1B1B1F;
+  }
+  .doc-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
   /* OFFICIAL INSTITUTION / ORG LOGO FRAMES */
   .org-row-head { display: flex; align-items: flex-start; gap: 18px; }
   .org-logo {
@@ -1082,6 +1146,16 @@
         <div class="detail-outputs-box" id="detailOutputsBox">
           <h3>Publications &amp; Deliverables</h3>
           <ul class="detail-outputs" id="detailOutputs"></ul>
+        </div>
+
+        <div class="doc-viewer-box" id="docViewerBox" style="display:none;">
+          <div class="doc-viewer-head">
+            <div class="doc-tabs" id="docTabs"></div>
+            <a class="doc-open-ext" id="docOpenExt" href="#" target="_blank" rel="noopener">Open in New Tab ↗</a>
+          </div>
+          <div class="doc-iframe-wrap">
+            <iframe class="doc-iframe" id="docIframe" title="Embedded document preview"></iframe>
+          </div>
         </div>
       </div>
     </div>
@@ -1580,6 +1654,10 @@
     const detailOutputs = document.getElementById('detailOutputs');
     const detailOutputsBox = document.getElementById('detailOutputsBox');
     const detailActions = document.getElementById('detailActions');
+    const docViewerBox = document.getElementById('docViewerBox');
+    const docTabs = document.getElementById('docTabs');
+    const docIframe = document.getElementById('docIframe');
+    const docOpenExt = document.getElementById('docOpenExt');
 
     function renderDetail(idx) {
       currentDetailIdx = (idx + WORKS.length) % WORKS.length;
@@ -1621,6 +1699,32 @@
       document.getElementById('detailCopyCite')?.addEventListener('click', () => {
         copyText(w.citation, 'Citation copied');
       });
+
+      // Embedded in-page PDF viewer for local docs/*.pdf links
+      const pdfLinks = (w.links || []).filter(lk => lk.url.toLowerCase().endsWith('.pdf'));
+      if (pdfLinks.length) {
+        docViewerBox.style.display = 'block';
+        function loadPdf(idxPdf) {
+          const item = pdfLinks[idxPdf];
+          docIframe.src = item.url + '#view=FitH';
+          docOpenExt.href = item.url;
+          docTabs.querySelectorAll('.doc-tab-btn').forEach((b, bi) => {
+            b.classList.toggle('active', bi === idxPdf);
+          });
+        }
+        docTabs.innerHTML = pdfLinks.map((lk, i) => `
+          <button class="doc-tab-btn ${i === 0 ? 'active' : ''}" type="button" data-pdf-idx="${i}">
+            ${lk.label.replace(/\s*↗$/, '')}
+          </button>
+        `).join('');
+        docTabs.querySelectorAll('.doc-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => loadPdf(Number(btn.dataset.pdfIdx)));
+        });
+        loadPdf(0);
+      } else {
+        docViewerBox.style.display = 'none';
+        docIframe.src = 'about:blank';
+      }
     }
 
     document.getElementById('backToOverview').addEventListener('click', () => navigate('overview'));
