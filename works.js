@@ -39,12 +39,12 @@ window.EXHIBITION_WORKS = [
     shortLabel: "Healthcare Choice",
     year: "2025 — 2026",
     category: "Research · Behavioral Modeling",
-    venue: "Journal of Choice Modelling (Under Review) · KIIE 2025 & 2026",
-    title: "Modeling Experience Effects in Healthcare Choice: State Dependence & Heterogeneity",
-    authors: "Bae, J., Kim, J., & Lee, T.",
-    tags: ["Discrete Choice Modeling", "CMA-ES", "MLE", "State Dependence", "Clinical Data"],
+    venue: "Journal of Choice Modelling (Under Review) · KAIST CSD Lab M.S. Thesis · KIIE 2025 & 2026",
+    title: "Constructed Experience Measure and Hospital Choice: Decomposing Preference Heterogeneity and State Dependence",
+    authors: "Bae, J., Kim, J., & Lee, T. (Complex System Design Laboratory, KAIST)",
+    tags: ["Discrete Choice Modeling", "CMA-ES", "MLE", "State Dependence", "KAIST CSD Lab"],
     summary:
-      "An outer–inner statistical framework disentangling how prior clinical experiences transfer across related choice contexts to shape hospital selection.",
+      "KAIST CSD Lab research & M.S. thesis disentangling how prior clinical experiences transfer across related choice contexts to shape hospital selection.",
     overview:
       "When patients select a hospital for a major procedure such as total knee arthroplasty, their decisions are shaped not only by observable hospital attributes (distance, quality, volume) but also by accumulated prior healthcare encounters — often across different departments or milder conditions. Standard choice models typically assume repeated choices occur in identical contexts, conflating true state dependence (loyalty or familiarity formed through experience) with persistent unobserved preference heterogeneity.",
     methodology:
@@ -53,14 +53,16 @@ window.EXHIBITION_WORKS = [
       "Separating general patient-level experience from hospital-specific momentum significantly improves out-of-sample choice prediction and reveals distinct behavioral mechanisms: general healthcare experience alters sensitivity to clinical attributes (preference heterogeneity), whereas hospital-specific familiarity drives direct repeat-selection tendencies (state dependence). Counterfactual simulations quantify how experience shifts patient flow across tertiary, general, and primary care facilities.",
     outputs: [
       "Manuscript Under Review — Journal of Choice Modelling: Modeling Experience Effects from Related but Non-Identical Choice Contexts.",
+      "KAIST M.S. Thesis (2026, CSD Lab) — Constructed Experience Measure and Hospital Choice: Decomposing Preference Heterogeneity and State Dependence.",
+      "SSRN Working Paper — Decomposing Experience Effects in Hospital Choice: State Dependence and Preference Evolution.",
       "2026 KIIE Annual Spring Conference (Gyeongju) — Constructed Experience Measure and Hospital Choice: Decomposing Preference Heterogeneity and State Dependence.",
-      "2025 KIIE Annual Fall Conference (Daejeon) — Disentangling Experience and Attribute Effects in a State-Dependent Hospital Choice Model."
+      "2025 KIIE Annual Fall Conference (Daejeon) — Disentangling Experience and Attribute Effects in State-Dependent Hospital Choice Model."
     ],
     citation:
       "Bae, J., Kim, J., & Lee, T. Modeling Experience Effects from Related but Non-Identical Choice Contexts. Journal of Choice Modelling, under review.",
-    thumbnail: "img/thumb_choice.jpg",
-    image: "img/fig_jocm.png",
-    figureCaption: "Bi-level Outer (CMA-ES) and Inner (MLE) optimization architecture for constructing and estimating cross-context experience effects."
+    thumbnail: "img/fig_jocm_defense.png",
+    image: "img/fig_kiie2025_hospital.png",
+    figureCaption: "Counterfactual simulation of expected patient volume and relative market share across Seoul and Non-Seoul tertiary, general, and primary care hospitals as experience increases."
   },
   {
     id: "epidemic-scenario-projection",
