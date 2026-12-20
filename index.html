@@ -1604,11 +1604,16 @@
       }
 
       const btns = [];
-      if (w.citation) {
-        btns.push(`<button class="light-btn solid" id="detailCopyCite" type="button">Copy Citation</button>`);
+      if (w.links && w.links.length) {
+        w.links.forEach((lk, i) => {
+          btns.push(`<a class="light-btn ${i === 0 ? 'solid' : ''}" href="${lk.url}" target="_blank" rel="noopener">${lk.label}</a>`);
+        });
       }
       if (w.github) {
         btns.push(`<a class="light-btn solid" href="${w.github}" target="_blank" rel="noopener">GitHub Repository ↗</a>`);
+      }
+      if (w.citation) {
+        btns.push(`<button class="light-btn ${!w.links || !w.links.length ? 'solid' : ''}" id="detailCopyCite" type="button">Copy Citation</button>`);
       }
       btns.push(`<a class="light-btn" href="mailto:jihwan@purdue.edu">Email About This Work</a>`);
       detailActions.innerHTML = btns.join('');

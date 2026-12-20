@@ -60,6 +60,10 @@ window.EXHIBITION_WORKS = [
     ],
     citation:
       "Bae, J., Kim, J., & Lee, T. Modeling Experience Effects from Related but Non-Identical Choice Contexts. Journal of Choice Modelling, under review.",
+    links: [
+      { label: "SSRN Working Paper ↗", url: "https://doi.org/10.2139/ssrn.5803625" },
+      { label: "KIIE 2025 Slides (PDF) ↗", url: "docs/KIIE_2025_Hospital_Choice_Slides.pdf" }
+    ],
     thumbnail: "img/fig_jocm_defense.png",
     image: "img/fig_kiie2025_hospital.png",
     figureCaption: "Counterfactual simulation of expected patient volume and relative market share across Seoul and Non-Seoul tertiary, general, and primary care hospitals as experience increases."
@@ -89,6 +93,10 @@ window.EXHIBITION_WORKS = [
     ],
     citation:
       "Kim, M., Kim, J., Bae, J., & Lee, T. (2026). Semi-Mechanistic Epidemic Scenario Projection with Empirical Temporal Dynamics. In Proceedings of the 2026 Winter Simulation Conference.",
+    links: [
+      { label: "WSC 2026 Poster (PDF) ↗", url: "docs/WSC_2026_Poster.pdf" },
+      { label: "KIIE 2025 Slides (PDF) ↗", url: "docs/KIIE_2025_PandemicX_Slides.pdf" }
+    ],
     image: "img/fig_wsc2026.png",
     figureCaption: "Latent component reconstruction stage of the Scenario Projection Framework using an Extended Kalman Smoother coupled with an age-structured SEIQRV simulator."
   },
